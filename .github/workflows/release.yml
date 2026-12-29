@@ -1,33 +1,45 @@
 name: Release
 
 on:
-  push:
-    tags:
-      - "v*"
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches:
+      - master
 
-permissions:
-  contents: write
-  pages: write
-  id-token: write
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
 
 jobs:
-  publish:
+  release:
+    # Release only the master commit that passed CI.
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_sha == github.sha
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      pull-requests: write
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org
           package-manager-cache: false
-      - run: npm install --global npm@latest
-      - run: node --version && npm --version && pnpm --version
       - run: pnpm install --frozen-lockfile
-      - run: pnpm run validate
-      - run: npm publish --access public
-      - run: pnpm run document
+      - name: Create release pull request or publish to npm
+        id: changesets
+        uses: changesets/action@v2
+        with:
+          commit-message: "build: version package"
+          pr-title: "build: release new package version"
+          publish-script: pnpm run ci:release
+      - name: Build documentation
+        if: steps.changesets.outputs.published == 'true'
+        run: pnpm run document
       - name: Deploy documentation
+        if: steps.changesets.outputs.published == 'true'
         uses: JamesIves/github-pages-deploy-action@v4
         with:
           branch: gh-pages

@@ -35,6 +35,7 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
+    "ci:release": "pnpm run build && changeset publish",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "pnpm run build && tsc -p tsconfig.test.json && node --test \"dist-test/test/**/*.test.js\"",
     "bin": "node dist/bin/oai-pmh.js",
@@ -47,18 +48,19 @@
   "dependencies": {
     "citty": "^0.2.2",
     "xml2js": "^0.6.2",
-    "zod": "^4.4.3"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/node": "^25.7.0",
+    "@changesets/cli": "^3.2.0",
+    "@types/node": "^24.19.5",
     "@types/xml2js": "^0.4.14",
-    "oxfmt": "^0.49.0",
-    "oxlint": "^1.64.0",
-    "typedoc": "^0.28.19",
+    "oxfmt": "^0.84.0",
+    "oxlint": "^1.99.0",
+    "typedoc": "^0.28.20",
     "typescript": "^6.0.3"
   },
   "engines": {
     "node": ">=24"
   },
-  "packageManager": "pnpm@11.1.1"
+  "packageManager": "pnpm@11.29.1"
 }
