@@ -71,3 +71,13 @@ pnpm test
 ```
 
 Default tests are fixture-based and do not call public OAI-PMH providers.
+
+## Releases
+
+Releases are managed with [Changesets](https://changesets.dev). Add a changeset to every pull request that affects users of the package:
+
+```sh
+pnpm changeset
+```
+
+When changesets reach `master` and CI passes, the release workflow opens or updates a release pull request with the new version and changelog. Merging that pull request publishes the package to npm, creates the Git tag and GitHub release, and deploys the documentation.
