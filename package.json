@@ -1,6 +1,6 @@
 {
   "name": "@nondef/ts-oai-pmh",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "OAI-PMH 2.0 harvester for Node.js",
   "keywords": [
     "crawl",
